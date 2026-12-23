@@ -56,8 +56,10 @@ static void SetClockTo8MHzHSE(void)
 {
     /* Включаем внешний кварц */
     RCC_HSEConfig(RCC_HSE_ON);
+    // for (volatile uint32_t i = 0; i < 20000; i++);
+
     if (RCC_WaitForHSEStartUp() != SUCCESS) {
-        while (1);   /* кварц не запустился */
+        while (1);   /* Если зависнет тут — кварц действительно неисправен */
     }
 
     /* Делители шин AHB / APB1 / APB2 — без деления */
